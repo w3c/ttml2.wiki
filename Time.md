@@ -16,13 +16,17 @@ Known issues:
 
 On top of this, some things that we're aware of that don't currently have issues:
 
-* §8.1.1 `tt` element includes:
+### Implicit duration of root temporal extent.
+
+In §8.1.1 `tt` element the spec includes:
 
 > The Root Temporal Extent, i.e., the time interval over which a Document Instance is active, has an implicit duration that is equal to the implicit duration of the body element of the document, if the body element is present, or zero, if the body element is absent.
 
 This is possibly incorrect - if the ISD generation puts `region` above `body` in the hierarchy and a particular region has times then in that case the region's times would apply rather than the body's times.
 
-* §2.2 definition of Root Temporal Extent term:
+### Circular definitions
+
+In §2.2 definition of Root Temporal Extent term:
 
 > The temporal extent (interval) defined by the temporal beginning and ending of a document instance in relationship with some external application or presentation context.
 
