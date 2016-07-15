@@ -6,14 +6,14 @@ Understanding time is key to making TTML work. It's become clear that not everyo
 
 Known issues: 
 
-* #164 Default Play Rate,
-* #165 Use of fractional seconds in clock-time expression in smpte mode,
-* #161 No restriction on time expression for smpte discontinuous mode,
-* #160 Use of offset-time expression in smpte mode,
-* #158 Clock-time form time expressions allow 60 seconds for media timebase,
-* #135 Clarify timing concepts in relation to SMIL,
-* #105 Prefer end to dur on generated out-of-line regions, 
-* #96 Specify date as well as hours, minutes and seconds in time expressions
+* [#164 Default Play Rate](https://github.com/w3c/ttml2/issues/164),
+* [#165 Use of fractional seconds in clock-time expression in smpte mode](https://github.com/w3c/ttml2/issues/165),
+* [#161 No restriction on time expression for smpte discontinuous mode](https://github.com/w3c/ttml2/issues/161),
+* [#160 Use of offset-time expression in smpte mode](https://github.com/w3c/ttml2/issues/160),
+* [#158 Clock-time form time expressions allow 60 seconds for media timebase](https://github.com/w3c/ttml2/issues/158),
+* [#135 Clarify timing concepts in relation to SMIL](https://github.com/w3c/ttml2/issues/135),
+* [#105 Prefer end to dur on generated out-of-line regions](https://github.com/w3c/ttml2/issues/105), 
+* [#96 Specify date as well as hours, minutes and seconds in time expressions](https://github.com/w3c/ttml2/issues/96)
 
 On top of this, some things that we're aware of that don't currently have issues:
 
@@ -41,11 +41,11 @@ This could be considered a circular definition relative to, for example, this te
 
 Known issues:
 
-* #125 Add ttm:mediaTimestamp (or equivalent) attribute.,
-* #122 Add identifier support for related ordered sequences of documents,
-* #136 Clarify the application specific usages of clockMode="local",
-* #109 In order to handle offsets between start time in TTML docs and start time in video, allow negative times to be used in fragment begin times.,
-* #76 Appendix N assumption that root temporal extent corresponds with the beginning of a related media object
+* [#125 Add ttm:mediaTimestamp (or equivalent) attribute.](https://github.com/w3c/ttml2/issues/125),
+* [#122 Add identifier support for related ordered sequences of documents](https://github.com/w3c/ttml2/issues/122),
+* [#136 Clarify the application specific usages of clockMode="local"](https://github.com/w3c/ttml2/issues/136),
+* [#109 In order to handle offsets between start time in TTML docs and start time in video, allow negative times to be used in fragment begin times.](https://github.com/w3c/ttml2/issues/109),
+* [#76 Appendix N assumption that root temporal extent corresponds with the beginning of a related media object]https://github.com/w3c/ttml2/issues/76)
 
 ## Computing times from time expressions
 
