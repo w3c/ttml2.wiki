@@ -6,7 +6,6 @@ Understanding time is key to making TTML work. It's become clear that not everyo
 
 Known issues: 
 
-* [#164 Default Play Rate](https://github.com/w3c/ttml2/issues/164),
 * [#165 Use of fractional seconds in clock-time expression in smpte mode](https://github.com/w3c/ttml2/issues/165),
 * [#161 No restriction on time expression for smpte discontinuous mode](https://github.com/w3c/ttml2/issues/161),
 * [#160 Use of offset-time expression in smpte mode](https://github.com/w3c/ttml2/issues/160),
@@ -41,6 +40,7 @@ This could be considered a circular definition relative to, for example, this te
 
 Known issues:
 
+* [#164 Default Play Rate](https://github.com/w3c/ttml2/issues/164),
 * [#125 Add ttm:mediaTimestamp (or equivalent) attribute.](https://github.com/w3c/ttml2/issues/125),
 * [#122 Add identifier support for related ordered sequences of documents](https://github.com/w3c/ttml2/issues/122),
 * [#136 Clarify the application specific usages of clockMode="local"](https://github.com/w3c/ttml2/issues/136),
