@@ -45,7 +45,7 @@ Known issues:
 * [#122 Add identifier support for related ordered sequences of documents](https://github.com/w3c/ttml2/issues/122),
 * [#136 Clarify the application specific usages of clockMode="local"](https://github.com/w3c/ttml2/issues/136),
 * [#109 In order to handle offsets between start time in TTML docs and start time in video, allow negative times to be used in fragment begin times.](https://github.com/w3c/ttml2/issues/109),
-* [#76 Appendix N assumption that root temporal extent corresponds with the beginning of a related media object]https://github.com/w3c/ttml2/issues/76)
+* [#76 Appendix N assumption that root temporal extent corresponds with the beginning of a related media object](https://github.com/w3c/ttml2/issues/76)
 
 ## Computing times from time expressions
 
