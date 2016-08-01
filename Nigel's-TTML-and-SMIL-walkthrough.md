@@ -107,7 +107,7 @@ In TTML terms:
 The time of an element is relative to its parent timeContainer, if one exists. There are two kinds of timeContainer, a _par_ and a _seq_.
 
 Children of a [`par`](https://www.w3.org/TR/2008/REC-SMIL3-20081201/smil-timing.html#Timing-ParSyntax):
-* begin by default at '0' (in the parent time containers local timeline)
+* begin by default at '0' (in the parent time container's local timeline)
 * and all times are relative to (i.e. added to) the begin of the parent element. 
 * Multiple children of a `par` can be active simultaneously; 
 * each child's begin time is relative to the parent's `begin`.
