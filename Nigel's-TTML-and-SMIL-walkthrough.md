@@ -56,9 +56,9 @@ So we know the following hold (in SMIL3 terminology):
 
 Using these statements, we can divide the document (aka global) timeline into five segments (intervals):
 
-* (-∞,db): db = 0, db: document begin
-* [db,pab): 0 ≤ pab, pab: presentation artifact begin
-* [pab,pae): 0 ≤ pab ≤ pae, pae: presentation artifact end
+* (-∞,db): db: document begin, db = 0
+* [db,pab): db ≤ pab, pab: presentation artifact begin
+* [pab,pae): dbb ≤ pab ≤ pae, pae: presentation artifact end
 * [pae,de): pae ≤ de, de: document end
 * [de,+∞)
 
