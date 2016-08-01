@@ -27,7 +27,7 @@ Any element that is in the set of [`timeContainer`s](https://w3c.github.io/ttml2
 
 Those are the timed elements.
 
-[**GA**] This isn't quite correct. Any element that allows @begin "has timing". In particular, an element is not required to be a time container to "have timing". For example, in TTML1, the ``set`` element is has timing, but is not a time container.
+[**GA**] This isn't quite correct. Any element that allows @begin "has timing". In particular, an element is not required to be a time container to "have timing". For example, in TTML1, the ``set`` element has timing, but is not a time container. In a wider sense, every element, even those that do not allow @begin, has timing to the extent that timing is defined by context.
 
 ## When we have a continuous time coordinate system (`ttp:markerMode="continuous"`)
 
