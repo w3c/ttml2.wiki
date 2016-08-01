@@ -84,13 +84,88 @@ To answer the question about how this example is resolved:
 </body>
 ```
 
-In this case the `body` begins at the default begin, 0, and lasts 6s. The `div` also begins at the default begin, 0, and has a _simple duration_ of 10s but an _active duration_ (italicised SMIL terms) of 6s because it is cut off by the `body`'s `dur` attribute. There is nothing in TTML or SMIL that suggests that the begin of the `div` is somehow set back 10s relative to the end of the `body`; undefined begin times are resolved as their default value.
+In this case the `body` begins at the default begin, 0, and lasts 6s. The `div` also begins at the default begin, 0, and has a _simple duration_ of 10s but an _active duration_ (italicised SMIL terms) of 6s because it is cut off by the `body`'s `dur` attribute. There is nothing in TTML or SMIL that suggests that the begin of the `div` is somehow set back 10s relative to the end of the `body`; undefined begin times are resolved as their default value. Explicit negative begin times are syntactically prohibited in TTML.
 
 Note that in this specific example there's no difference in behaviour between `par` and `seq` because we can only see one child element of the `body`.
 
 ### How is the end time of an element calculated?
 
+These things affect the end time of an element:
+* whether the parent element is a `par` or a `seq` time container
+* the begin of the parent element
+* the resolved begin time
+* the end time (may be implicit or explicit)
+* the end time of the parent (may be implicit or explicit)
+* the duration of the element (may be implicit or explicit)
+* the dur of the parent (may be implicit or explicit)
 
+The implicit duration of a `par` with `endsync="last"` (which TTML specifies) ends at the last active end of the child elements.
+
+`seq` containers may define an end with reference to an event marker or be indefinite (achieved in TTML by not specifying an `end` attribute). The implicit duration of a seq ends with the active end of the last child of the seq.
+If any child of a seq has an indefinite active duration, the implicit duration of the seq is also indefinite.
+
+This means that in TTML both permitted kinds of time container have the same end calculation semantics, helpfully, with the subtle exception that explicit end times of children of `seq` containers are relative to the end of the previous sibling (or the begin of the parent for the first one), whereas explicit end times of children of `par` containers are relative to the begin of the parent.
+
+The `dur` attribute specifies the _simple_ duration; the `end` attribute controls the _active_ duration. In practice in TTML this means that whichever combination of 'begin+dur' and 'end' is earlier defines the end time. However a simple duration of a parent will constrain the active duration of its children, so for example:
+
+```xml
+<body dur=10s>
+   <div end=15s>
+...
+```
+
+results in the active duration of the div being cut off at 10s by the simple duration of the body.
+
+An absent `dur` attribute implies 'indefinite', so the simple duration is unconstrained. Similarly an absent `end` attribute implies no end to the active duration. It is therefore possible to create an element that is displayed 'forever'.
+
+In TTML neither lists of times nor negative offsets nor complex event markers are permitted values for `end` attributes.
+
+Given a resolved begin time for an element and a parent end that is 'undefined':
+* if the `dur` is specified but the `end` is not, the end is `resolved begin + dur`, regardless of any of the child elements.
+* if the `end` is specified but the `dur` is not, the end is `end` relative to the same syncbase as the begin (see above), regardless of any of the child elements.
+* if the `end` and the `dur` are specified the end is the earlier of `resolved begin + dur` and `end` relative to the same syncbase as the begin, regardless of the child elements.
+* if neither the `end` nor the `dur` are specified then the end is 'whenever all the children have ended'.
+
+If the parent end is defined and is earlier than the end time resolved as above, then the resolved end is the parent end.
+If the parent end is defined and is later than or equal to the end time resolved as above, then the resolved end is as above.
+
+Examples:
+
+```xml
+<div begin="100s" end="120s">
+   <p begin="10s" end="15s">Some content</p>
+</div>
+...
+```
+
+Here, the p begins at 110s and ends at 115s. The div begins at 100s and ends at 120s.
+
+```xml
+<div begin="100s" end="120s">
+   <p begin="10s" end="25s">Some content</p>
+</div>
+...
+```
+
+Here, the p begins at 110s and would end at 125s but is cut off by the div, so ends at 120s. The div begins at 100s and ends at 120s.
+
+```xml
+<div begin="100s">
+   <p begin="10s" end="15s">Some content</p>
+</div>
+...
+```
+
+Here, the `p` begins at 110s and ends at 115s. The `div` begins at 100s and has an indefinite end - its active duration ends at 115s, which is when its children have all ended.
+
+```xml
+<div begin="100s" end="120s" dur="30s">
+   <p begin="10s" end="25s">Some content</p>
+</div>
+...
+```
+
+Here, the `p` begins at 110s and would end at 125s but is cut off by the parent `div`'s active duration at 120s. The `div` begins at 100s and ends at 120s. The `div`'s simple duration of 30s is overridden by the earlier end implied by its `end` attribute.
 
 ## How do event based timings work when `ttp:markerMode="discontinuous"`?
 
