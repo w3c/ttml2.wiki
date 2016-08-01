@@ -82,7 +82,7 @@ We may also wish to define additional normative terminology, such as:
 
 We may also wish to consider using *temporal coordinate space* or *time coordinate space* instead of *timeline*.
 
-Given the above, we may assume that, by default, *external timeline media begin* and *external timeline document begin* are (or should be) coincident. However, we may further generalize, and remove this assumption by making use of the proposed `@ttp:mediaOffset` (*media offset*), which can take any real value (negative, zero, or positive) on the external timeline as a parameter that allows expressing non-coincidence of these begin points, i.e., **external document begin** = **external media begin** - *media offset*. Of course, we can only do this if we assume a normative play rate on the external time line, say 1, which means that if it isn't 1, then the processing context would have to perform appropriate scaling on this offset.
+Given the above, we may assume that, by default, *external timeline media begin* and *external timeline document begin* are (or should be) coincident. However, we may further generalize, and remove this assumption by making use of the proposed `@ttp:mediaOffset` (*media offset*), which can take any real value (negative, zero, or positive) on the external timeline as a parameter that allows expressing non-coincidence of these begin points, i.e., **external document begin** = **external media begin** + *media offset* (or - *media offset* depending upon how the latter is defined). Of course, we can only do this if we assume a normative play rate on the external time line, say 1, which means that if it isn't 1, then the processing context would have to perform appropriate scaling on this offset.
 
 [**GA**] End Comments
 
