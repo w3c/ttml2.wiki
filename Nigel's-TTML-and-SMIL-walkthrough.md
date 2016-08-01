@@ -21,6 +21,71 @@ SMIL defines:
 
 These concepts have no clear equivalent in TTML - one view is that this is what [Root Temporal Extent](https://w3c.github.io/ttml2/spec/ttml2.html#terms-root-temporal-extent) encapsulates; another is that Root Temporal Extent defines the coordinate space for time expressions, i.e. the zero time coordinate relative to which all times are defined. [This part](https://www.w3.org/TR/2008/REC-SMIL3-20081201/smil-timing.html#Timing-EvaluationOfBeginEndTimeLists) of SMIL uses the expression "parent simple duration" which may be coincident with this coordinate space, i.e. the beginning of the parent simple duration is equal to time zero on the TTML timeline. (**Note** this may be a bit different for clock times vs media times - to be checked)
 
+[**GA**] Start Comments
+
+It is useful to consider the text under *Converting wall-clock values* in [SMIL 3 §5.4.5](https://www.w3.org/TR/REC-smil/smil30.html#smil-timing-q72):
+
+>When the document begins, the current wall-clock time is noted and saved as twallclock-begin. To convert a wall-clock value twc to an element active simple time ts, first convert twc to a document global time tra (i.e. an element active time for the root time container):
+
+>tra = twc - twallclock-begin
+
+>This may yield a negative time if the wallclock value is a time before the document began. Nevertheless, this is a legal value.
+
+>The time tra is then converted normally to element active time or element local time as needed.
+
+This text, especially the text about negative time, makes it clear that the **document begin time** is always zero (0), and that this zero coordinate is the origin of the **document global time[line]**.
+
+Now, we should also consider [SMIL3 §5.5.1](https://www.w3.org/TR/REC-smil/smil30.html#smil-timing-q128):
+
+>* The host language designer must define the document begin.
+>* The host language designer must define the document end.
+
+I take the first of these statements means that the host language must define where the document begins with respect to some external time line, and does not mean, e.g., that the host language may redefine document begin to mean some non-zero value (with respect to the document time line). The same logic applies to document end.
+
+We also have in [SMIL3 §5.7.1](https://www.w3.org/TR/REC-smil/smil30.html#smil-timing-q151):
+
+>Global time is defined relative to the common reference for all elements, the document root. This is sometimes also referred to as document time.
+
+So we know the following hold (in SMIL3 terminology):
+
+* document time and global time lines are synonymous (in SMIL3 terminology);
+* the origin of the document time line is zero;
+* the origin of the document time line is referred to as document begin;
+* the document begin is the point where presentation begins (though this does not mean that a presentation artifact appears at that time);
+* the document end is the point where presentation ends (though this does not mean that a presentation artifact appears immediately prior to that time);
+
+Using these statements, we can divide the document (aka global) timeline into five segments (intervals):
+
+* (-∞,db): db = 0, db: document begin
+* [db,pab): 0 ≤ pab, pab: presentation artifact begin
+* [pab,pae): 0 ≤ pab ≤ pae, pae: presentation artifact end
+* [pae,de): pae ≤ de, de: document end
+* [de,+∞)
+
+We may refer to these five segments (intervals), respectively, using the following labels:
+
+* pre-document
+* pre-artifact
+* artifact
+* post-artifact
+* post-document
+
+Now, using these labels, document active interval (duration) is clearly the concatenation of the 2nd through 4th segments, namely {pre-artifact, artifact, post-artifact}, while presentation artifact active interval (duration) is only the 3rd of these segments {artifact}.
+
+Given the above, I propose we affirm that the term **root temporal extent** means document active interval (duration), i.e., {pre-artifact, artifact, post-artifact}, and further, that, in the document time line, this interval has zero as it maximum lower bound in all cases.
+
+We may also wish to define additional normative terminology, such as:
+
+* *external timeline* - a time space defined by the processing environment
+* *external (timeline) [related] media [object] begin* - begin time of media on external timeline
+* *external (timeline) document begin* - begin time of document on external timeline
+
+We may also wish to consider using *temporal coordinate space* or *time coordinate space* instead of *timeline*.
+
+Given the above, we may assume that, by default, *external timeline media begin* and *external timeline document begin* are (or should be) coincident. However, we may further generalize, and remove this assumption by making use of the proposed `@ttp:mediaOffset` (*media offset*), which can take any real value (negative, zero, or positive) on the external timeline as a parameter that allows expressing non-coincidence of these begin points, i.e., **external document begin** = **external media begin** - *media offset*. Of course, we can only do this if we assume a normative play rate on the external time line, say 1, which means that if it isn't 1, then the processing context would have to perform appropriate scaling on this offset.
+
+[**GA**] End Comments
+
 ## Which elements have timing?
 
 Any element that is in the set of [`timeContainer`s](https://w3c.github.io/ttml2/spec/ttml2.html#timing-attribute-timeContainer) (region, body, div, p, span and br) can have any of the `begin`, `end` and `dur` timing attributes.
