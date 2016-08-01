@@ -25,7 +25,9 @@ These concepts have no clear equivalent in TTML - one view is that this is what 
 
 Any element that is in the set of [`timeContainer`s](https://w3c.github.io/ttml2/spec/ttml2.html#timing-attribute-timeContainer) (region, body, div, p, span and br) can have any of the `begin`, `end` and `dur` timing attributes.
 
-Those are the timed elements. 
+Those are the timed elements.
+
+[GA] This isn't quite correct. Any element that allows begin, end, dur attribute "has timing". In particular, an element is not required to be a time container to "have timing". For example, in TTML1, the ``set`` element is has timing, but is not a time container.
 
 ## When we have a continuous time coordinate system (`ttp:markerMode="continuous"`)
 
