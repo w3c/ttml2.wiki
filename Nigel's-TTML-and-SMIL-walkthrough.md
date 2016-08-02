@@ -105,6 +105,8 @@ Those are the timed elements.
 
 [**GA**] This isn't quite correct. Any element that allows @begin "has timing". In particular, an element is not required to be a time container to "have timing". For example, in TTML1, the ``set`` element has timing, but is not a time container. In a wider sense, every element, even those that do not allow @begin, has timing to the extent that timing is defined by context.
 
+[**NM**] I agree, Glenn, I haven't considered the `set` and `animate` elements yet. I've also assumed that elements that are not permitted to have timing attributes are co-timed with their parent elements. I'm not sure if that is explicitly stated anywhere.
+
 ## When we have a continuous time coordinate system (`ttp:markerMode="continuous"`)
 
 SMIL3 has this to say, informatively: [evaluation of begin and end time lists](https://www.w3.org/TR/2008/REC-SMIL3-20081201/smil-timing.html#Timing-EvaluationOfBeginEndTimeLists). TTML _should_ simplify this given that some options like multiple begin or end times, and repeating elements are not possible. 
