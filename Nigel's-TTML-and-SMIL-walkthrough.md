@@ -5,6 +5,11 @@ In this page I'll attempt to walk through some key questions about TTML time and
 TTML syntactically constrains the permitted options to generate a semantic subset of SMIL, which in that sense make it simpler to understand some concepts:
 * TTML does not permit repeating elements except on `animation`s and `set`s - `repeatDur` and `repeatCount` are not permitted on the content elements defined in [`timeContainer`](https://w3c.github.io/ttml2/spec/ttml2.html#timing-attribute-timeContainer).
 * TTML does not permit `min` and `max` to be specified.
+* There is in general (except when `ttp:markerMode="discontinuous"`) enough information in a TTML document to resolve the simple duration, since external events do not trigger duration ends. _Do we ever want to allow references to xlinked media end events?_ 
+
+In SMIL there are two kinds of duration, the [simple duration and active duration](https://www.w3.org/TR/2008/REC-SMIL3-20081201/smil-timing.html#q169), both of which are actually the periods between their begin and their end. Paraphrasing dangerously, the simple duration is the duration as defined by the begin and dur attributes on the element and the active duration is the duration that the element is active for, defined by the resolved begin and end times, taking into account the ancestor's active duration.
+
+This means that the SMIL concepts of simple durations and active durations, while still being useful, are somewhat less differentiated in TTML. For example, in SMIL a single element with one simple duration can be repeated many times and have multiple active durations. In TTML an element cannot be repeated so this does not apply. However the active end time of an element can be cut off by the simple duration of its parent (or other ancestor), and conversely an unresolved simple duration of an element can be resolved by waiting for all of its children to end.
 
 ## How does SMIL talk about document begin and end times and "root temporal extent" etc?
 
