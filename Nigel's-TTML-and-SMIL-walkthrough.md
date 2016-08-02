@@ -44,6 +44,79 @@ This text, especially the text about negative time, makes it clear that the **do
 
 I'm struggling to follow this argument - the text is saying that the offset between some coordinate at the beginning of the document and the wallclock time is negative, but it doesn't define "document begin time" - document begin is defined above and relates to the start of presentation. In your terminology below I take that to be the "presentation artifact begin" not the origin of the time coordinates in the document, i.e. 0.
 
+[**GA**] more comments
+
+I believe that *presentation* in this context is not intended to be restricted to the time when artifacts actually appear; but, rather, the time period when artifacts **may** appear. So, for example, `body` in SMIL3 may have `begin="10h"`. Now this 10h has to be resolved with respect to a parent time container, but the only candidate for that is the document (global) time(line). Further, it might have been `begin="0"` or just not specified, in which case `begin` would default to 0. And this 0 is in what time line? The document timeline. And the document timeline doesn't coincide with the document body's timeline: they represent two distinct timelines (syncbases).
+
+You seem to be thinking that document begin corresponds to body begin, which would be the first opportunity for a presentation artifact to appear; however, I am saying that document begin is the zero point of the document time line, which is the implicit time container for body. In other words, the root element operates like an implicit `par` time container with at most one timed `body` child.
+
+I would also note the following text under SMIL3 §5.5.1:
+
+>A typical example for "presenting a document" is displaying it on a screen. Possible definitions for the document begin are that the document begins when the complete document has been received by a client over a network, or that the document begins when certain document parts have been received. A typical example of the document end is when the associated application exits or switches context to another document.
+
+The first sentence doesn't mean that something must appear on the screen at the beginning of the presentation, only that the presentation (whether anything is rendered or not) has started and is ongoing; in other words, its clock (timeline) is running (active). Also, it is clear that here, document begin and end are referring to points in an outer (external) timeline, i.e., the document processing context's timeline.
+
+It is instructive to review the relevant changes between [TTML1 1st LCWD](https://www.w3.org/TR/2005/WD-ttaf1-dfxp-20050321/#document-structure-vocabulary-tt) and [TTML1 2nd LCWD](https://www.w3.org/TR/2006/WD-ttaf1-dfxp-20060427/#document-structure-vocabulary-tt).
+
+The former (LCWD1) had:
+
+>If begin and (or) end attributes are specified on the tt element, then they specify the beginning and (or) ending points of a time interval for a document instance in relationship with some external application or presentation context. The temporal begin and end points determined by an external application or presentation are referred to subsequently as the external time interval.
+
+>Note:
+
+>For example, if a document instance represents a timed text media object to be presented in synchronization with a video media object, then the begin and end attributes may be used by an author to express the time into the external video media object's time line at which the timed text is intended to become active.
+
+>If the dur attribute is specified on the tt element, then it specifies the temporal duration of the active time interval for a document instance.
+
+While the latter (LCWD2) was rewritten to:
+
+>The temporal beginning and ending of a document instance represented by a tt element is defined in relationship with some external application or presentation context. The temporal interval defined by these points is referred to subsequently as the external time interval.
+
+>A document instance has an implicit duration that is equal to the implicit duration of the body element of the document, if present, or zero, if not present.
+
+Note also the following excerpts from the description of changes between these two last call working drafts in [TTML1 Change Summary](https://www.w3.org/2013/09/ttml1-changes.html#change-history-lc1-to-lc2):
+
+> * Remove begin, dur, and end attributes and descriptions thereof from
+  &lt;tt/&gt; and &lt;layout/&gt;;
+
+> * Change description of implied begin/end on &lt;tt/&gt; to refer to
+  external context temporal interval;
+
+> * Change description of implied begin/end on &lt;body/&gt; to refer to
+  external time interval;
+
+These excerpts from earlier states of TTML1 give us a better context to consider the questions raised recently. Reviewing this earlier text and the current text, it is my contention that:
+
+* let `TL` be a timeline (time coordinate space), then `ORIGIN(TL(*))` is `ZERO` with respect to its own `TL`, but may be any real value with respect to its immediate containing (parent) `TL`;
+
+* there is a document external timeline `TL(EXT)`, defined by the document processing context;
+
+* there is a document internal timeline `TL(INT)`;
+
+* `TL(INT)` is contained in `TL(EXT)` on the half-open interval `[ORIGIN(TL(EXT)) + BEGIN(DOC), ORIGIN(TL(EXT)) + END(DOC))`, which can be simplified to `[BEGIN(DOC), END(DOC))`, where `{BEGIN,END}(DOC)` are expressed in `TL(EXT)`;
+
+* `{BEGIN,END}(DOC)` are effectively determined by the document processing context, a process which *may* take into account the implicit duration of the document (see more below), or may make use of document external parameters to determine the actual active duration of the document;
+
+* the `tt` element's implicit timeline is coincident with `TL(INT)`, i.e., `TL(TT) := TT(INT)`;
+
+* the `body` element's timeline `TL(BODY)` is contained in `TL(INT)` on the half-open interval `[ORIGIN(TL(INT)) + BEGIN(BODY), ORIGIN(TL(INT)) + END(BODY))`, which can be simplified to `[BEGIN(BODY), END(BODY))`, where `{BEGIN,END}(BODY)` are expressed in `TL(INT)`;
+
+* the phrase *root temporal extent* is synonymous with `TL(TT)` (the timeline of the root `tt` element) which is synonymous with `TL(INT)`, in other words, it is exactly as presently defined in the current TTML2 glossary:
+
+    >The temporal extent (interval) defined by the temporal beginning and ending of a document instance in relationship with some external application or presentation context.
+
+* in SMIL terminology, `TL(INT)` is identical to *global time* or *document time*, and *root temporal extent* is the interval between *document begin* and *document end*, i.e., is the same as *document duration*.
+
+Now, given the above, it is clear that `TL(TT)` (:=`TL(INT)`) is a superset of `TT(BODY)`, which is a superset of the interval between the appearance of the first presentation artifact and the last presentation artifact, what I refer to below as the `{artifact}` segment. On the other hand `TL(TT)` is what I refer to below as the set `{pre-artifact, artifact, post-artifact}`.
+
+In reviewing the current TTML2 text, the main problem language appears under [§8.1.1](http://w3c.github.io/ttml2/spec/ttml2.html#document-structure-vocabulary-tt):
+
+>The root temporal extent, i.e., the time interval over which a document instance is active, has an implicit duration that is equal to the implicit duration of the body element of the document, if the body element is present, or zero, if the body element is absent.
+
+Here, the problem (as I perceive it) is that the way this is written may be read by some to mean that the *root temporal extent*, i.e., the document duration, is **equal** to its implicit duration as defined here (i.e., as the implicit duration of a body element). However, this reading is overly restrictive. The document duration is an active duration, and an implicit duration is merely one parameter in the determination of an active duration (see SMIL timing semantics). In fact, an active duration may be shorter or longer than its implicit duration. The purpose of an implicit duration is to serve as a minimum interval in the absence of other information. Since we are talking about `TL(TT)` (:=`TL(INT)`) here, there are other important parameters to consider, namely *document begin* and *document end*, which are effectively determined externally to the document by the document processing context.
+
+[**GA**] end
+
 [**NM**] end of comment
  
 Now, we should also consider [SMIL3 §5.5.1](https://www.w3.org/TR/REC-smil/smil30.html#smil-timing-q128):
