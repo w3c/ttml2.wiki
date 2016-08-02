@@ -40,6 +40,12 @@ It is useful to consider the text under *Converting wall-clock values* in [SMIL 
 
 This text, especially the text about negative time, makes it clear that the **document begin time** is always zero (0), and that this zero coordinate is the origin of the **document global time[line]**.
 
+[** NM **] comment on GA's comment begin
+
+I'm struggling to follow this argument - the text is saying that the offset between some coordinate at the beginning of the document and the wallclock time is negative, but it doesn't define "document begin time" - document begin is defined above and relates to the start of presentation. In your terminology below I take that to be the "presentation artifact begin" not the origin of the time coordinates in the document, i.e. 0.
+
+[** NM **] end of comment
+ 
 Now, we should also consider [SMIL3 §5.5.1](https://www.w3.org/TR/REC-smil/smil30.html#smil-timing-q128):
 
 >* The host language designer must define the document begin.
