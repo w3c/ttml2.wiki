@@ -50,6 +50,18 @@ I believe that *presentation* in this context is not intended to be restricted t
 
 You seem to be thinking that document begin corresponds to body begin, which would be the first opportunity for a presentation artifact to appear; however, I am saying that document begin is the zero point of the document time line, which is the implicit time container for body. In other words, the root element operates like an implicit `par` time container with at most one timed `body` child.
 
+[**NM**] comment on GA's more comments
+
+Actually I didn't suppose that document begin corresponds to body begin (or perhaps more precisely region begin); conversely I also did not consider that the tt element itself is a time container. Also I agree that the origin coordinate or the unstated begin is 0 - that's clear also in my text on how to calculate begin and end times below, which so far appears to be uncontentious, thankfully. "Document syncbase" is not a defined term - [synthetic document syncbase](https://w3c.github.io/ttml2/spec/ttml2.html#terms-synthetic-document-syncbase) is, though it does not clarify what the document is: it is new to me in this discussion that in this case "document" corresponds to the tt element. It is possibly a moot point though whether the syncbase for the top level element that defines times is an external context provided one or one defined by the root element, but still relative to a further syncbase provided externally.
+
+If we want to make the root element an implicit 'par' time container it might help to state it - I think it may help, or it may just move the problem upstream.
+
+The other point here is that the document processing context does not _only_ provide a syncbase that relates coordinate 0 to some real time (that may be in the past), and an effective playRate, but also in general provides a time coordinate at which presentation should commence - this may be an implicit 'now' or an explicit point, e.g. on a media timeline. It can by definition be mapped into the document timeline.
+
+Correct me if I'm wrong but I think the only place where origin vs content begin (perhaps aka document begin) really makes a practical difference is in the calculation of dropped frames, where it's vital to know which frame coordinates are dropped and which are not. Are there any other places where it makes a difference?
+
+[**NM**] end of comment on GA's more comments
+
 I would also note the following text under SMIL3 §5.5.1:
 
 >A typical example for "presenting a document" is displaying it on a screen. Possible definitions for the document begin are that the document begins when the complete document has been received by a client over a network, or that the document begins when certain document parts have been received. A typical example of the document end is when the associated application exits or switches context to another document.
@@ -87,23 +99,25 @@ Note also the following excerpts from the description of changes between these t
 
 These excerpts from earlier states of TTML1 give us a better context to consider the questions raised recently. Reviewing this earlier text and the current text, it is my contention that:
 
-* let `TL` be a timeline (time coordinate space), then `ORIGIN(TL(*))` is `ZERO` with respect to its own `TL`, but may be any real value with respect to its immediate containing (parent) `TL`;
+* let `TL` be a timeline (time coordinate space), then `ORIGIN(TL(*))` is `ZERO` with respect to its own `TL`, but may be any real value with respect to its immediate containing (parent) `TL`; [NM: +1]
 
-* there is a document external timeline `TL(EXT)`, defined by the document processing context;
+* there is a document external timeline `TL(EXT)`, defined by the document processing context; [NM: +1]
 
-* there is a document internal timeline `TL(INT)`;
+* there is a document internal timeline `TL(INT)`; [NM: +1]
 
-* `TL(INT)` is contained in `TL(EXT)` on the half-open interval `[ORIGIN(TL(EXT)) + BEGIN(DOC), ORIGIN(TL(EXT)) + END(DOC))`, which can be simplified to `[BEGIN(DOC), END(DOC))`, where `{BEGIN,END}(DOC)` are expressed in `TL(EXT)`;
+* `TL(INT)` is contained in `TL(EXT)` on the half-open interval `[ORIGIN(TL(EXT)) + BEGIN(DOC), ORIGIN(TL(EXT)) + END(DOC))`, which can be simplified to `[BEGIN(DOC), END(DOC))`, where `{BEGIN,END}(DOC)` are expressed in `TL(EXT)`; [NM: there are two variables missing here - the document processing context also provides an implicit or explicit begin coordinate and end coordinate. This would be the equivalent of 'play document X from real time 15:00 beginning at document time 00:11:00 ending at document time 00:22:00' rather than what we have here so far, which is 'play document X from real time 15:00, implying 15:00 is document time 0'. ]
 
-* `{BEGIN,END}(DOC)` are effectively determined by the document processing context, a process which *may* take into account the implicit duration of the document (see more below), or may make use of document external parameters to determine the actual active duration of the document;
+* `{BEGIN,END}(DOC)` are effectively determined by the document processing context, a process which *may* take into account the implicit duration of the document (see more below), or may make use of document external parameters to determine the actual active duration of the document; [NM: +1 - this has added in the extra variable of a truncated end time that I mentioned above]
 
-* the `tt` element's implicit timeline is coincident with `TL(INT)`, i.e., `TL(TT) := TT(INT)`;
+* the `tt` element's implicit timeline is coincident with `TL(INT)`, i.e., `TL(TT) := TT(INT)`; [NM: okay, we can assert that]
 
-* the `body` element's timeline `TL(BODY)` is contained in `TL(INT)` on the half-open interval `[ORIGIN(TL(INT)) + BEGIN(BODY), ORIGIN(TL(INT)) + END(BODY))`, which can be simplified to `[BEGIN(BODY), END(BODY))`, where `{BEGIN,END}(BODY)` are expressed in `TL(INT)`;
+* the `body` element's timeline `TL(BODY)` is contained in `TL(INT)` on the half-open interval `[ORIGIN(TL(INT)) + BEGIN(BODY), ORIGIN(TL(INT)) + END(BODY))`, which can be simplified to `[BEGIN(BODY), END(BODY))`, where `{BEGIN,END}(BODY)` are expressed in `TL(INT)`; [NM: +1, assuming this is before any processing context has intervened with a 'seek' point]
 
 * the phrase *root temporal extent* is synonymous with `TL(TT)` (the timeline of the root `tt` element) which is synonymous with `TL(INT)`, in other words, it is exactly as presently defined in the current TTML2 glossary:
 
     >The temporal extent (interval) defined by the temporal beginning and ending of a document instance in relationship with some external application or presentation context.
+
+[NM: Not "exactly" as defined - yes, it means the temporal beginning and ending of a document instance relative to the presentation context's begin time, but it omits any 'seek point' into the document that the presentation context defines, and any truncation of the end time applied by the presentation context. I'm happy to define the root temporal extent as only what can be computed directly from the document, but we should add some words to clarify that.]
 
 * in SMIL terminology, `TL(INT)` is identical to *global time* or *document time*, and *root temporal extent* is the interval between *document begin* and *document end*, i.e., is the same as *document duration*.
 
@@ -114,6 +128,8 @@ In reviewing the current TTML2 text, the main problem language appears under [§
 >The root temporal extent, i.e., the time interval over which a document instance is active, has an implicit duration that is equal to the implicit duration of the body element of the document, if the body element is present, or zero, if the body element is absent.
 
 Here, the problem (as I perceive it) is that the way this is written may be read by some to mean that the *root temporal extent*, i.e., the document duration, is **equal** to its implicit duration as defined here (i.e., as the implicit duration of a body element). However, this reading is overly restrictive. The document duration is an active duration, and an implicit duration is merely one parameter in the determination of an active duration (see SMIL timing semantics). In fact, an active duration may be shorter or longer than its implicit duration. The purpose of an implicit duration is to serve as a minimum interval in the absence of other information. Since we are talking about `TL(TT)` (:=`TL(INT)`) here, there are other important parameters to consider, namely *document begin* and *document end*, which are effectively determined externally to the document by the document processing context.
+
+[**NM**: Agreed - the use of the word "extent" is suggestive of a size, i.e. in temporal terms a duration. Also, you could argue that the text is incorrect in another way: an absent body logically has no end attribute, and an ommitted end attribute implies "undefined", so I would interpret the root temporal extent of a document without a body as being from the origin onwards with no defined end point. This is much more useful for defining an unlimited period during which there is no presentation, which is a practice used in for example EBU Tech3381, which deliberately uses an empty document to signal no content for the duration of an ISOBMFF sample. Further, the text does not take into account the reparenting of body as a child of region in the ISD generation process - arguably that could be refactored to be a problem with the ISD generation process!]
 
 [**GA**] end
 
