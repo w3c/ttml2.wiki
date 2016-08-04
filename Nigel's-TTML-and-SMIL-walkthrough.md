@@ -336,5 +336,24 @@ Here, the `p` begins at 110s and ends at 115s. The `div` begins at 100s and has 
 
 Here, the `p` begins at 110s and would end at 125s but is cut off by the parent `div`'s active duration at 120s. The `div` begins at 100s and ends at 120s. The `div`'s simple duration of 30s is overridden by the earlier end implied by its `end` attribute.
 
-## How do event based timings work when `ttp:markerMode="discontinuous"`?
+## How do media marker based timings work when `ttp:markerMode="discontinuous"`?
 
+Media markers are a bit like events; in other words they don't refer to an elapsed time since some syncbase, but to a media marker being observed. If there is no source of media markers against which to compare, it is effectively impossible to present the document.
+
+To see how this works we have to look at the element lifecycle. An element [starts up](https://www.w3.org/TR/2008/REC-SMIL3-20081201/smil-timing.html#q91) as follows:
+
+> An element life cycle begins with the beginning of the simple duration for the element's parent time container.
+
+This means that no element can begin until its parent has begun. This also means that the set of events that an implementation needs to watch for is restricted to the begin markers of all the children of the currently active elements. 
+
+However, what happens if an element has no `begin` attribute? In this case the default timing depends on the container:
+* Children of a `par` container begin when the `par` container begins.
+* Children of a [`seq`](https://www.w3.org/TR/2008/REC-SMIL3-20081201/smil-timing.html#edef-seq) container begin when the previous child ends. The first child of a `seq` container begins when its parent begins. **Problem** The default begin value for a child of a `seq` is '0'and `media-marker-value` begin values are not permitted. Therefore in TTML we should make clear that `markerMode="discontinuous"` and `timeContainer="seq"` is not a permitted combination. There's an Editorial Note in [timeContainer](https://w3c.github.io/ttml2/spec/ttml2.html#timing-attribute-timeContainer) for this already.
+
+Therefore, in a recursive top down algorithm:
+* each element begins at its `begin` marker value if present, or at the beginning of the presentation if not.
+* each element that has begun ends at its `end` marker value if present.
+* if an element ends while any of its children are active then those children also end.
+* an element with no `end` marker value ends when all its children have ended.
+
+In TTML repeating elements are not permitted; nor are multiple markers in a list. [`dur`](https://w3c.github.io/ttml2/spec/ttml2.html#timing-attribute-dur) attributes are explicitly prohibited when `ttp:markerMode="discontinuous"` and `ttp:timeBase="smpte"`.
