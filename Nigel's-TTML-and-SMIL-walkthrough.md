@@ -351,7 +351,7 @@ However, what happens if an element has no `begin` attribute? In this case the d
 * Children of a [`seq`](https://www.w3.org/TR/2008/REC-SMIL3-20081201/smil-timing.html#edef-seq) container begin when the previous child ends. The first child of a `seq` container begins when its parent begins. **Problem** The default begin value for a child of a `seq` is '0'and `media-marker-value` begin values are not permitted. Therefore in TTML we should make clear that `markerMode="discontinuous"` and `timeContainer="seq"` is not a permitted combination. There's an Editorial Note in [timeContainer](https://w3c.github.io/ttml2/spec/ttml2.html#timing-attribute-timeContainer) for this already.
 
 Therefore, in a recursive top down algorithm:
-* each element begins at its `begin` marker value if present, or at the beginning of the presentation if not.
+* each element begins at its `begin` marker value if present, or at the beginning of the parent element if not (with the top level element beginning at the beginning of the presentation).
 * each element that has begun ends at its `end` marker value if present.
 * if an element ends while any of its children are active then those children also end.
 * an element with no `end` marker value ends when all its children have ended.
