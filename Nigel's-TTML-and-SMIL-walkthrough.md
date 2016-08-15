@@ -60,6 +60,10 @@ The other point here is that the document processing context does not _only_ pro
 
 Correct me if I'm wrong but I think the only place where origin vs content begin (perhaps aka document begin) really makes a practical difference is in the calculation of dropped frames, where it's vital to know which frame coordinates are dropped and which are not. Are there any other places where it makes a difference?
 
+[**NM** further comments 2016-08-15]
+I've just added a note to #76: unfortunately there are two other distinct concepts that we need to consider, which are 1. the playback entry time may not be zero, and may be defined arbitrarily by the processing context and 2. there is at least one use case for deferring resolution of the document begin time until processing begins.
+[**NM** end of further comments]
+
 [**NM**] end of comment on GA's more comments
 
 I would also note the following text under SMIL3 §5.5.1:
