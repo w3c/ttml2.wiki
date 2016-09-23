@@ -72,3 +72,5 @@ Known issues:
 What is the begin time of any element here? Generalising, it would be useful to enumerate the correct calculation of begin and end times for all permutations of each of `begin`, `end` and `dur` being specified or unspecified on an element, specified or unspecified on an ancestor, or specified or unspecified on a descendant.
 
 Since reading SMIL is hard, and understanding it may be even harder, at least a non-normative summary of the correct interpretation would be extremely useful. Here's [Nigel's attempt at explaining it](Nigel's-TTML-and-SMIL-walkthrough).
+
+See also [#76 comment Aug 17 by Glenn](https://github.com/w3c/ttml2/issues/76#issuecomment-240550740) for details of one algorithmic approach.
