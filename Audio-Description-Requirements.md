@@ -30,7 +30,7 @@ More information about what Audio Description is and how it works can be found a
 The following diagram illustrates the workflow covered by these requirements:
 Figure 1 Diagram showing workflow covered by these requirements
 
-[[Audio_Description_Requirements_Diagrams.png|alt=Process Diagram]]
+![Audio Description Workflow diagram](https://github.com/w3c/ttml2/raw/gh-pages/design/Audio_Description_Requirements_Diagrams.png)
 
 At each stage in this workflow the output data may be either inserted into a manifest document such as a TTML document or referenced by it.
 
