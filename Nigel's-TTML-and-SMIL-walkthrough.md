@@ -3,7 +3,7 @@ In this page I'll attempt to walk through some key questions about TTML time and
 ### TTML constraints on SMIL
 
 TTML syntactically constrains the permitted options to generate a semantic subset of SMIL, which in that sense make it simpler to understand some concepts:
-* TTML does not permit repeating elements except on `animation`s and `set`s - `repeatDur` and `repeatCount` are not permitted on the content elements defined in [`timeContainer`](https://w3c.github.io/ttml2/spec/ttml2.html#timing-attribute-timeContainer).
+* TTML does not permit repeating elements except on `animation`s and `set`s - `repeatDur` and `repeatCount` are not permitted on the content elements defined in [`timeContainer`](https://w3c.github.io/ttml2/index.html#timing-attribute-timeContainer).
 * TTML does not permit `min` and `max` to be specified.
 * There is in general (except when `ttp:markerMode="discontinuous"`) enough information in a TTML document to resolve the simple duration, since external events do not trigger duration ends. _Do we ever want to allow references to xlinked media end events?_ 
 
@@ -24,7 +24,7 @@ SMIL defines:
 * [document duration](https://www.w3.org/TR/2008/REC-SMIL3-20081201/smil-timing.html#q156)
  - The difference between the end and the begin is referred to as the document duration.
 
-These concepts have no clear equivalent in TTML - one view is that this is what [Root Temporal Extent](https://w3c.github.io/ttml2/spec/ttml2.html#terms-root-temporal-extent) encapsulates; another is that Root Temporal Extent defines the coordinate space for time expressions, i.e. the zero time coordinate relative to which all times are defined. [This part](https://www.w3.org/TR/2008/REC-SMIL3-20081201/smil-timing.html#Timing-EvaluationOfBeginEndTimeLists) of SMIL uses the expression "parent simple duration" which may be coincident with this coordinate space, i.e. the beginning of the parent simple duration is equal to time zero on the TTML timeline. (**Note** this may be a bit different for clock times vs media times - to be checked)
+These concepts have no clear equivalent in TTML - one view is that this is what [Root Temporal Extent](https://w3c.github.io/ttml2/index.html#terms-root-temporal-extent) encapsulates; another is that Root Temporal Extent defines the coordinate space for time expressions, i.e. the zero time coordinate relative to which all times are defined. [This part](https://www.w3.org/TR/2008/REC-SMIL3-20081201/smil-timing.html#Timing-EvaluationOfBeginEndTimeLists) of SMIL uses the expression "parent simple duration" which may be coincident with this coordinate space, i.e. the beginning of the parent simple duration is equal to time zero on the TTML timeline. (**Note** this may be a bit different for clock times vs media times - to be checked)
 
 [**GA**] Start Comments
 
@@ -52,7 +52,7 @@ You seem to be thinking that document begin corresponds to body begin, which wou
 
 [**NM**] comment on GA's more comments
 
-Actually I didn't suppose that document begin corresponds to body begin (or perhaps more precisely region begin); conversely I also did not consider that the tt element itself is a time container. Also I agree that the origin coordinate or the unstated begin is 0 - that's clear also in my text on how to calculate begin and end times below, which so far appears to be uncontentious, thankfully. "Document syncbase" is not a defined term - [synthetic document syncbase](https://w3c.github.io/ttml2/spec/ttml2.html#terms-synthetic-document-syncbase) is, though it does not clarify what the document is: it is new to me in this discussion that in this case "document" corresponds to the tt element. It is possibly a moot point though whether the syncbase for the top level element that defines times is an external context provided one or one defined by the root element, but still relative to a further syncbase provided externally.
+Actually I didn't suppose that document begin corresponds to body begin (or perhaps more precisely region begin); conversely I also did not consider that the tt element itself is a time container. Also I agree that the origin coordinate or the unstated begin is 0 - that's clear also in my text on how to calculate begin and end times below, which so far appears to be uncontentious, thankfully. "Document syncbase" is not a defined term - [synthetic document syncbase](https://w3c.github.io/ttml2/index.html#terms-synthetic-document-syncbase) is, though it does not clarify what the document is: it is new to me in this discussion that in this case "document" corresponds to the tt element. It is possibly a moot point though whether the syncbase for the top level element that defines times is an external context provided one or one defined by the root element, but still relative to a further syncbase provided externally.
 
 If we want to make the root element an implicit 'par' time container it might help to state it - I think it may help, or it may just move the problem upstream.
 
@@ -127,7 +127,7 @@ These excerpts from earlier states of TTML1 give us a better context to consider
 
 Now, given the above, it is clear that `TL(TT)` (:=`TL(INT)`) is a superset of `TT(BODY)`, which is a superset of the interval between the appearance of the first presentation artifact and the last presentation artifact, what I refer to below as the `{artifact}` segment. On the other hand `TL(TT)` is what I refer to below as the set `{pre-artifact, artifact, post-artifact}`.
 
-In reviewing the current TTML2 text, the main problem language appears under [§8.1.1](http://w3c.github.io/ttml2/spec/ttml2.html#document-structure-vocabulary-tt):
+In reviewing the current TTML2 text, the main problem language appears under [§8.1.1](http://w3c.github.io/ttml2/index.html#document-structure-vocabulary-tt):
 
 >The root temporal extent, i.e., the time interval over which a document instance is active, has an implicit duration that is equal to the implicit duration of the body element of the document, if the body element is present, or zero, if the body element is absent.
 
@@ -192,7 +192,7 @@ Given the above, we may assume that, by default, *external timeline media begin*
 
 ## Which elements have timing?
 
-Any element that is in the set of [`timeContainer`s](https://w3c.github.io/ttml2/spec/ttml2.html#timing-attribute-timeContainer) (region, body, div, p, span and br) can have any of the `begin`, `end` and `dur` timing attributes.
+Any element that is in the set of [`timeContainer`s](https://w3c.github.io/ttml2/index.html#timing-attribute-timeContainer) (region, body, div, p, span and br) can have any of the `begin`, `end` and `dur` timing attributes.
 
 Those are the timed elements.
 
@@ -352,7 +352,7 @@ This means that no element can begin until its parent has begun. This also means
 
 However, what happens if an element has no `begin` attribute? In this case the default timing depends on the container:
 * Children of a `par` container begin when the `par` container begins.
-* Children of a [`seq`](https://www.w3.org/TR/2008/REC-SMIL3-20081201/smil-timing.html#edef-seq) container begin when the previous child ends. The first child of a `seq` container begins when its parent begins. **Problem** The default begin value for a child of a `seq` is '0'and `media-marker-value` begin values are not permitted. Therefore in TTML we should make clear that `markerMode="discontinuous"` and `timeContainer="seq"` is not a permitted combination. There's an Editorial Note in [timeContainer](https://w3c.github.io/ttml2/spec/ttml2.html#timing-attribute-timeContainer) for this already.
+* Children of a [`seq`](https://www.w3.org/TR/2008/REC-SMIL3-20081201/smil-timing.html#edef-seq) container begin when the previous child ends. The first child of a `seq` container begins when its parent begins. **Problem** The default begin value for a child of a `seq` is '0'and `media-marker-value` begin values are not permitted. Therefore in TTML we should make clear that `markerMode="discontinuous"` and `timeContainer="seq"` is not a permitted combination. There's an Editorial Note in [timeContainer](https://w3c.github.io/ttml2/index.html#timing-attribute-timeContainer) for this already.
 
 Therefore, in a recursive top down algorithm:
 * each element begins at its `begin` marker value if present, or at the beginning of the parent element if not (with the top level element beginning at the beginning of the presentation).
@@ -360,4 +360,4 @@ Therefore, in a recursive top down algorithm:
 * if an element ends while any of its children are active then those children also end.
 * an element with no `end` marker value ends when all its children have ended.
 
-In TTML repeating elements are not permitted; nor are multiple markers in a list. [`dur`](https://w3c.github.io/ttml2/spec/ttml2.html#timing-attribute-dur) attributes are explicitly prohibited when `ttp:markerMode="discontinuous"` and `ttp:timeBase="smpte"`.
+In TTML repeating elements are not permitted; nor are multiple markers in a list. [`dur`](https://w3c.github.io/ttml2/index.html#timing-attribute-dur) attributes are explicitly prohibited when `ttp:markerMode="discontinuous"` and `ttp:timeBase="smpte"`.
